@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list has no required first entry. A singleton has only the first-entry condition. At the second position the weak-ascent count of the preceding singleton is zero.",
+      "clause": "weak-ascent-sequence",
+      "conclusion": "The first entry is zero and each subsequent entry is at most one plus the number of weak ascents strictly within its preceding prefix.",
+      "definitions": "A weak ascent is a pair of adjacent entries in nondecreasing order. At zero-based position i the prefix contains i entries and its adjacent pairs have left indices strictly below i minus one.",
+      "dependencies": "The natural-number range and filter count exactly the preceding adjacent pairs, and the index bounds ensure that every accessed entry exists.",
+      "hypotheses": "The sequence is a finite list of natural numbers. Positive length guards the first-entry condition. The lower and upper index bounds guard the condition on the remaining entries.",
+      "nonvacuity": "All-zero words satisfy both the first-entry condition and every later upper bound, at every length.",
+      "quantifiers": "The first-entry condition applies to each nonempty word. The bound applies at every position after the first and strictly within the list length.",
+      "scope_and_credit": "Section One on pages one and two gives the weak ascent condition and the convention for the empty word used in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word of length below three contains no such triple. For longer words the indices can be separated by intervening positions.",
+      "clause": "zero-one-zero-avoidance",
+      "conclusion": "The Lean predicate excludes exactly the forbidden outer equality and strict comparison with the middle value.",
+      "definitions": "The zero one zero pattern is an order-isomorphic subsequence with equal outer entries and a strictly larger middle entry.",
+      "dependencies": "Only natural-number indices and comparisons of the three selected entries are needed for this avoidance predicate.",
+      "hypotheses": "The largest index is below the length. Strict inequalities then place the first two indices within the list as well.",
+      "nonvacuity": "The all-zero word avoids the pattern at every length because no middle entry exceeds an outer entry. The word zero one zero itself supplies a triggering triple.",
+      "quantifiers": "The existential ranges over arbitrary strictly increasing triples of in-range natural-number indices, and its negation rules out every such triple.",
+      "scope_and_credit": "The predicate specializes the subsequence definition on page two to the zero one zero case named in Table Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the only candidate is the empty list, which satisfies both predicates. Positive lengths use the same set predicate.",
+      "clause": "enumerated-class",
+      "conclusion": "The left side of the Lean equality is the cardinality that the original open question asks to determine.",
+      "definitions": "The left side counts exactly the lists whose length is the specified length and which satisfy both the weak ascent condition and the zero one zero avoidance predicate.",
+      "dependencies": "At zero-based position i greater than zero the filtered range has at most i minus one elements. Thus each entry is at most its index, so the set cardinality counts a finite class.",
+      "hypotheses": "Only the fixed length and the two defining predicates restrict membership in the enumerated set.",
+      "nonvacuity": "The class is nonempty at each length because it contains the all-zero list, and the bound on each entry makes the class finite.",
+      "quantifiers": "The statement asks for the count at every nonnegative length, and the Lean proposition universally quantifies over natural-number lengths.",
+      "scope_and_credit": "Section Three asks for the remaining length-three avoidance enumerations. The zero one zero row of Table Two identifies this specific enumeration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Selecting the first position leaves an empty strict prefix. Selecting the last position leaves an empty suffix. An inclusive prefix containing only zeros produces an empty list of appended slots.",
+      "clause": "binary-slot-transition",
+      "conclusion": "Appending a letter invalidates smaller used values and marks the selected value as used. The least eligible used value is the last entry. The inclusive prefix test therefore detects a weak ascent and increases the bound by one.",
+      "definitions": "False represents zero and true represents one. The filtered prefix keeps zeros, the selected slot becomes one and the following suffix is preserved. The inclusive prefix controls the optional trailing zero.",
+      "dependencies": "The strict prefix corresponds to taking the zero-based index many entries. Dropping one more entry yields the suffix. Taking one more entry for the Boolean test includes the selected slot.",
+      "hypotheses": "For the extension interpretation the state is ordered by the next legal letter values. Eligible values are previously unused letters and used letters with no larger letter after their first use.",
+      "nonvacuity": "After the prefix zero, zero, two, the next-letter bound is three and the allowed values are one, two and three. The first slot is unused and the second is used, so selecting one tests false and selecting two tests true.",
+      "quantifiers": "For each binary word and each index from its first position through its last position, the transition uses that single selected index. The summation provides precisely these indices.",
+      "scope_and_credit": "The binary-word transition is supplied in the frozen submission as a method for computing the original enumeration. Credit to the paper is for the question and its initial counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty state the zero-step value is one. If further letters are required the sum over its empty range is zero.",
+      "clause": "completion-recurrence",
+      "conclusion": "The natural-number recursion computes exactly one for zero further letters and the required sum for one more letter.",
+      "definitions": "The base of the length recursion is the constant function one. The step sums the previous function over the successor state obtained from each slot.",
+      "dependencies": "The recursion decreases the remaining length on every call. The slot transition uses finite list operations and the sum uses a finite index range.",
+      "hypotheses": "The step uses only positions in the finite range of the state length. Each position contributes independently even if two choices give the same successor word.",
+      "nonvacuity": "The initial two-slot state has two summands for the one-step count, each equal to one by the base clause.",
+      "quantifiers": "For each natural number of remaining positions and every binary word, the base and step define a natural-number count.",
+      "scope_and_credit": "The frozen submission specifies this finite recursion to address the all-length source question, whose Table Two gives positive-length initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero returns one for the empty word. Length one also returns one, since the initial state has exactly one completion of depth zero.",
+      "clause": "initial-state-and-count-equality",
+      "conclusion": "The target asserts that the cardinality of the finite avoidance class equals the prescribed computation for every length. The equality has the direction and scope of the frozen enumeration request.",
+      "definitions": "The binary word one then zero is the ordered state after the first letter zero. At that point the upper bound for the next letter is one, zero is already used and one is unused.",
+      "dependencies": "Each distinct eligible next value yields a distinct continuation prefix. Induction on the remaining length uses the transition invariant and adds these disjoint counts.",
+      "hypotheses": "The right side starts from the empty-word convention at length zero. At positive lengths it starts from the required first letter and counts continuations via the transition.",
+      "nonvacuity": "The first three positive counts given by the initial state and transitions are one, two and five, consistent with the zero one zero row in Table Two.",
+      "quantifiers": "The Lean equality holds at length zero and at each successor length. With one initial letter fixed, the successor case uses exactly the predecessor number of extension steps.",
+      "scope_and_credit": "The authors supply the empty-word convention and the table values. The recurrence equality is the precise all-length statement contributed by the frozen submission.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0171a556cb5b95978565e11f67549cd48c947eccf22a979547bc297f5a38155c",
+  "repository": "lean4human/L4H-20261211-055356-620D-CountWeakAscentSequencesAvoidingZeroOneZero",
+  "reviewer_operation": "site-review-GhOcIYdX6c1x5gMyMNCzTqtiGAZ-8EkdN4MdxMeCqGI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One on pages one and two supplies the definition of weak ascent sequences, the empty word, occurrences as order-isomorphic subsequences and the length-indexed count. The opening paragraph and Table Two of Section Three on page fifteen explicitly ask for and identify the zero one zero enumeration. The frozen manuscript states that full enumeration and specifies a terminating recurrence at every length. Six anchored comparisons account for the class, both defining predicates, the state update, recursion and count equality. The source authors are credited with the question and its initial counts, and the recurrence is credited to the frozen submission.",
+  "source_digest": "f95325a88cf50942affeb9872a67977983921f0b3c452e152341b8f879945f29",
+  "target_id": "proposition"
+}
