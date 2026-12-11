@@ -24,6 +24,30 @@
           "value": "递推用二进制词表示状态，每步减少一个待填位置，可求出任意长度的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word contributes one, a singleton is forced to be zero, and pattern triples need at least three entries. Empty prefix fragments and empty successor sums follow the list and sum conventions.",
+        "correspondence": {
+          "conclusion": "Every nonnegative length has the count specified by the binary-state recursion, using one for the empty word and the predecessor depth from one then zero at positive length.",
+          "correspondence": "Converting the paper positions to zero-based indices gives the filtered prefix range and the three-index avoidance test. The binary alphabet is implemented by Boolean lists, and the recursion proceeds on the number of letters still needed.",
+          "definitions": "Section One defines the nonnegative words, prior-prefix weak ascents, order-isomorphic subsequences and cardinalities. The registry manuscript supplies the binary-state transition and completion recursion.",
+          "hypotheses": "The only conditions on a counted list are the chosen length, the weak ascent rule and the absence of a strictly ordered index triple with equal outer values below the middle value.",
+          "reviewer": "site-review-GhOcIYdX6c1x5gMyMNCzTqtiGAZ-8EkdN4MdxMeCqGI",
+          "scope": "The assigned target is the zero one zero row only. Conjecture Three dot One in the same section sets a separate equality for the two one zero count and semi-Baxter permutations.",
+          "source_statement": "The opening of Section Three explicitly leaves the remaining length-three pattern enumerations open. Table Two lists zero one zero separately with its first ten positive-length counts."
+        },
+        "dependencies": "The target imports Mathlib. The class predicates use list entries and finite ranges, the transition uses Boolean list operations, and the count uses primitive recursion and set cardinality.",
+        "domains": "Lengths, entries, indices and counts are natural numbers. The state space consists of finite binary words and the count sums over positions of a finite state.",
+        "evidence": {
+          "audit_sha256": "3f469335ee4ad259a6a45092b37a4b7edac5be078c6a383fea881daf2e8df4e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0171a556cb5b95978565e11f67549cd48c947eccf22a979547bc297f5a38155c"
+        },
+        "nonvacuity": "The all-zero word is admissible at every length. The prefix bound limits each entry to its index and makes the class finite. At length three, the zero one zero word is excluded while other admissible words remain.",
+        "preparer": "site-publication-9df492dc69d487e0b68d57cc1fd82b0f6d0f01a0",
+        "reviewer": "site-review-GhOcIYdX6c1x5gMyMNCzTqtiGAZ-8EkdN4MdxMeCqGI",
+        "source_sha256": "f95325a88cf50942affeb9872a67977983921f0b3c452e152341b8f879945f29",
+        "target_digest": "1071130debbddda24c4cb6643065ec8b6671de1f5b8e8ba17ebc022a66c85a58"
+      },
       "source": {
         "authors": [
           "Beáta Bényi",
@@ -36,7 +60,7 @@
         "revision": "9df492dc69d487e0b68d57cc1fd82b0f6d0f01a0",
         "sha256": "f95325a88cf50942affeb9872a67977983921f0b3c452e152341b8f879945f29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1071130debbddda24c4cb6643065ec8b6671de1f5b8e8ba17ebc022a66c85a58"
     }
   }
