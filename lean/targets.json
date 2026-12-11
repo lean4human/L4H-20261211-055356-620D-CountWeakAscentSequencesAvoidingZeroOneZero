@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055356-620D-CountWeakAscentSequencesAvoidingZeroOneZero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, let $w_{010}(n)$ be the number of length-$n$ weak ascent sequences that avoid the pattern $010$. Determine $w_{010}(n)$ for all $n$.\n\nVerify the following explicit recurrence for the enumeration. For a binary word $s=s_1\\cdots s_m$ and $1\\le i\\le m$, let $u_i$ be the word obtained by retaining the zeros in $s_1\\cdots s_{i-1}$. Set $\\varepsilon_i=1$ if $s_1\\cdots s_i$ contains a one and $\\varepsilon_i=0$ otherwise. Define\n$$\nF_0(s)=1,\\qquad\nF_{d+1}(s)=\\sum_{i=1}^{m} F_d\\bigl(u_i\\,1\\,s_{i+1}\\cdots s_m\\,0^{\\varepsilon_i}\\bigr)\\qquad(d\\ge 0).\n$$\nJuxtaposition denotes concatenation, $0^0$ is the empty word, and $0^1$ is a single zero. Show that\n$$\nw_{010}(0)=1,\\qquad w_{010}(n)=F_{n-1}(10)\\quad(n\\ge 1),\n$$\nwhere $10$ is the two-letter binary word consisting of one followed by zero.",
+          "title": "Counting weak ascent sequences avoiding the zero one zero pattern",
+          "value": "The recurrence computes the count at every length from binary-word states, by decreasing the number of positions still to be filled."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $w_{010}(n)$ 为长度为 $n$ 且规避模式 $010$ 的弱上升序列数。求所有 $n$ 的 $w_{010}(n)$。\n\n验证下面给出的显式计数递推。对二进制词 $s=s_1\\cdots s_m$ 及 $1\\le i\\le m$，令 $u_i$ 为在 $s_1\\cdots s_{i-1}$ 中保留所有零所得的词。若 $s_1\\cdots s_i$ 含有一，取 $\\varepsilon_i=1$，否则取 $\\varepsilon_i=0$。定义\n$$\nF_0(s)=1,\\qquad\nF_{d+1}(s)=\\sum_{i=1}^{m} F_d\\bigl(u_i\\,1\\,s_{i+1}\\cdots s_m\\,0^{\\varepsilon_i}\\bigr)\\qquad(d\\ge 0).\n$$\n并置表示词的拼接，$0^0$ 表示空词，$0^1$ 表示单个零。证明\n$$\nw_{010}(0)=1,\\qquad w_{010}(n)=F_{n-1}(10)\\quad(n\\ge 1),\n$$\n其中 $10$ 表示先一后零的二进制词。",
+          "title": "枚举规避零一零模式的弱上升序列",
+          "value": "递推用二进制词表示状态，每步减少一个待填位置，可求出任意长度的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Beáta Bényi",
+          "Toufik Mansour",
+          "José L. Ramírez"
+        ],
+        "locator": "Opening paragraph of Section Three and the entry for the zero one zero pattern in Table Two, on page fifteen. Definitions are in Section One on pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Bényi, Mansour and Ramírez pose the enumeration and list its first ten positive-length counts. This submission supplies the binary-word recurrence for the Lean target.",
+        "revision": "9df492dc69d487e0b68d57cc1fd82b0f6d0f01a0",
+        "sha256": "f95325a88cf50942affeb9872a67977983921f0b3c452e152341b8f879945f29"
+      },
+      "state": "preparing",
+      "target_digest": "1071130debbddda24c4cb6643065ec8b6671de1f5b8e8ba17ebc022a66c85a58"
+    }
+  }
 }
