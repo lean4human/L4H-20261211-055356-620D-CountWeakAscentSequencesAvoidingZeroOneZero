@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A nonempty word $x=x_1\\cdots x_n$ of nonnegative integers is a weak ascent sequence if $x_1=0$ and\n$$\nx_i\\le 1+\\operatorname{wasc}(x_1\\cdots x_{i-1})\\qquad(2\\le i\\le n),\n$$\nwhere $\\operatorname{wasc}(x_1\\cdots x_\\ell)=\\#\\{j\\mid 1\\le j<\\ell,\\ x_j\\le x_{j+1}\\}$. The empty word is the unique weak ascent sequence of length zero.",
+      "id": "weak-ascent-sequence",
+      "lean_fragment": "  let weakAscent : List ℕ → Prop := fun word =>\n    (0 < word.length → word[0]! = 0) ∧\n      ∀ i : ℕ, 0 < i → i < word.length →\n        word[i]! ≤ 1 + ((Finset.range (i - 1)).filter\n          (fun j => word[j]! ≤ word[j + 1]!)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word avoids $010$ if there are no indices $1\\le i<j<k\\le n$ with $x_i=x_k<x_j$. The indices may be nonconsecutive.",
+      "id": "zero-one-zero-avoidance",
+      "lean_fragment": "  let avoids : List ℕ → Prop := fun word =>\n    ¬ ∃ i j k : ℕ, i < j ∧ j < k ∧ k < word.length ∧\n      word[i]! = word[k]! ∧ word[i]! < word[j]!",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$, let $w_{010}(n)$ be the number of length-$n$ weak ascent sequences that avoid the pattern $010$. Determine $w_{010}(n)$ for all $n$.",
+      "id": "enumerated-class",
+      "lean_fragment": "  ∀ n : ℕ,\n    ({word : List ℕ | word.length = n ∧ weakAscent word ∧ avoids word} : Set (List ℕ)).ncard =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Verify the following explicit recurrence for the enumeration. For a binary word $s=s_1\\cdots s_m$ and $1\\le i\\le m$, let $u_i$ be the word obtained by retaining the zeros in $s_1\\cdots s_{i-1}$. Set $\\varepsilon_i=1$ if $s_1\\cdots s_i$ contains a one and $\\varepsilon_i=0$ otherwise. Define\n$$\nF_0(s)=1,\\qquad\nF_{d+1}(s)=\\sum_{i=1}^{m} F_d\\bigl(u_i\\,1\\,s_{i+1}\\cdots s_m\\,0^{\\varepsilon_i}\\bigr)\\qquad(d\\ge 0).\n$$\nJuxtaposition denotes concatenation, $0^0$ is the empty word, and $0^1$ is a single zero. Show that",
+      "id": "binary-slot-transition",
+      "lean_fragment": "  let nextSlots : List Bool → ℕ → List Bool := fun slots i =>\n    ((slots.take i).filter (fun used => !used)) ++\n      [true] ++ slots.drop (i + 1) ++\n      (if (slots.take (i + 1)).contains true then [false] else [])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_0(s)=1,\\qquad\nF_{d+1}(s)=\\sum_{i=1}^{m} F_d\\bigl(u_i\\,1\\,s_{i+1}\\cdots s_m\\,0^{\\varepsilon_i}\\bigr)\\qquad(d\\ge 0).\n$$",
+      "id": "completion-recurrence",
+      "lean_fragment": "  let completions : ℕ → List Bool → ℕ :=\n    Nat.rec (motive := fun _ => List Bool → ℕ) (fun _ => 1)\n      (fun _ previous slots =>\n        (Finset.range slots.length).sum (fun i => previous (nextSlots slots i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Juxtaposition denotes concatenation, $0^0$ is the empty word, and $0^1$ is a single zero. Show that\n$$\nw_{010}(0)=1,\\qquad w_{010}(n)=F_{n-1}(10)\\quad(n\\ge 1),\n$$\nwhere $10$ is the two-letter binary word consisting of one followed by zero.",
+      "id": "initial-state-and-count-equality",
+      "lean_fragment": "  ∀ n : ℕ,\n    ({word : List ℕ | word.length = n ∧ weakAscent word ∧ avoids word} : Set (List ℕ)).ncard =\n      (match n with\n       | 0 => 1\n       | d + 1 => completions d [true, false])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9df492dc69d487e0b68d57cc1fd82b0f6d0f01a0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement specifies a binary word recurrence for the count. Each state records eligible choices for the next letter, and each step removes one remaining position.",
+      "credit": "Beáta Bényi, Toufik Mansour and José L. Ramírez posed the enumeration question and supplied the tabulated counts. The binary word recurrence is supplied by the frozen Lean4Human submission.",
+      "motivation": "The paper asks for the number of weak ascent sequences avoiding the zero one zero pattern at every length and records the first ten positive-length counts.",
+      "statement": "For every nonnegative integer $n$, let $w_{010}(n)$ be the number of length-$n$ weak ascent sequences that avoid the pattern $010$. Determine $w_{010}(n)$ for all $n$.\n\nVerify the following explicit recurrence for the enumeration. For a binary word $s=s_1\\cdots s_m$ and $1\\le i\\le m$, let $u_i$ be the word obtained by retaining the zeros in $s_1\\cdots s_{i-1}$. Set $\\varepsilon_i=1$ if $s_1\\cdots s_i$ contains a one and $\\varepsilon_i=0$ otherwise. Define\n$$\nF_0(s)=1,\\qquad\nF_{d+1}(s)=\\sum_{i=1}^{m} F_d\\bigl(u_i\\,1\\,s_{i+1}\\cdots s_m\\,0^{\\varepsilon_i}\\bigr)\\qquad(d\\ge 0).\n$$\nJuxtaposition denotes concatenation, $0^0$ is the empty word, and $0^1$ is a single zero. Show that\n$$\nw_{010}(0)=1,\\qquad w_{010}(n)=F_{n-1}(10)\\quad(n\\ge 1),\n$$\nwhere $10$ is the two-letter binary word consisting of one followed by zero.",
+      "title": "Counting weak ascent sequences avoiding the zero one zero pattern"
+    },
+    "zh": {
+      "contribution": "冻结题面给出一条二进制词递推。状态记录可以追加的字母，每一步减少一个待填位置，从而求得指定长度的计数。",
+      "credit": "Beáta Bényi、Toufik Mansour 和 José L. Ramírez 提出枚举问题并给出表中初值。二进制词递推由本次 Lean4Human 冻结提交给出。",
+      "motivation": "论文询问如何枚举各个长度下规避零一零模式的弱上升序列，并列出前十个正长度的计数。",
+      "statement": "对每个非负整数 $n$，令 $w_{010}(n)$ 为长度为 $n$ 且规避模式 $010$ 的弱上升序列数。求所有 $n$ 的 $w_{010}(n)$。\n\n验证下面给出的显式计数递推。对二进制词 $s=s_1\\cdots s_m$ 及 $1\\le i\\le m$，令 $u_i$ 为在 $s_1\\cdots s_{i-1}$ 中保留所有零所得的词。若 $s_1\\cdots s_i$ 含有一，取 $\\varepsilon_i=1$，否则取 $\\varepsilon_i=0$。定义\n$$\nF_0(s)=1,\\qquad\nF_{d+1}(s)=\\sum_{i=1}^{m} F_d\\bigl(u_i\\,1\\,s_{i+1}\\cdots s_m\\,0^{\\varepsilon_i}\\bigr)\\qquad(d\\ge 0).\n$$\n并置表示词的拼接，$0^0$ 表示空词，$0^1$ 表示单个零。证明\n$$\nw_{010}(0)=1,\\qquad w_{010}(n)=F_{n-1}(10)\\quad(n\\ge 1),\n$$\n其中 $10$ 表示先一后零的二进制词。",
+      "title": "枚举规避零一零模式的弱上升序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055356-620D-CountWeakAscentSequencesAvoidingZeroOneZero",
+  "review_scope": {
+    "boundary_cases": "The empty word contributes one, a singleton is forced to be zero, and pattern triples need at least three entries. Empty prefix fragments and empty successor sums follow the list and sum conventions.",
+    "correspondence": {
+      "conclusion": "Every nonnegative length has the count specified by the binary-state recursion, using one for the empty word and the predecessor depth from one then zero at positive length.",
+      "correspondence": "Converting the paper positions to zero-based indices gives the filtered prefix range and the three-index avoidance test. The binary alphabet is implemented by Boolean lists, and the recursion proceeds on the number of letters still needed.",
+      "definitions": "Section One defines the nonnegative words, prior-prefix weak ascents, order-isomorphic subsequences and cardinalities. The registry manuscript supplies the binary-state transition and completion recursion.",
+      "hypotheses": "The only conditions on a counted list are the chosen length, the weak ascent rule and the absence of a strictly ordered index triple with equal outer values below the middle value.",
+      "reviewer": "site-review-GhOcIYdX6c1x5gMyMNCzTqtiGAZ-8EkdN4MdxMeCqGI",
+      "scope": "The assigned target is the zero one zero row only. Conjecture Three dot One in the same section sets a separate equality for the two one zero count and semi-Baxter permutations.",
+      "source_statement": "The opening of Section Three explicitly leaves the remaining length-three pattern enumerations open. Table Two lists zero one zero separately with its first ten positive-length counts."
+    },
+    "dependencies": "The target imports Mathlib. The class predicates use list entries and finite ranges, the transition uses Boolean list operations, and the count uses primitive recursion and set cardinality.",
+    "domains": "Lengths, entries, indices and counts are natural numbers. The state space consists of finite binary words and the count sums over positions of a finite state.",
+    "nonvacuity": "The all-zero word is admissible at every length. The prefix bound limits each entry to its index and makes the class finite. At length three, the zero one zero word is excluded while other admissible words remain.",
+    "preparer": "site-publication-9df492dc69d487e0b68d57cc1fd82b0f6d0f01a0",
+    "reviewer": "site-review-GhOcIYdX6c1x5gMyMNCzTqtiGAZ-8EkdN4MdxMeCqGI",
+    "source_sha256": "f95325a88cf50942affeb9872a67977983921f0b3c452e152341b8f879945f29",
+    "target_digest": "1071130debbddda24c4cb6643065ec8b6671de1f5b8e8ba17ebc022a66c85a58"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Beáta Bényi",
+      "Toufik Mansour",
+      "José L. Ramírez"
+    ],
+    "locator": "Opening paragraph of Section Three and the entry for the zero one zero pattern in Table Two, on page fifteen. Definitions are in Section One on pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Bényi, Mansour and Ramírez pose the enumeration and list its first ten positive-length counts. This submission supplies the binary-word recurrence for the Lean target.",
+    "revision": "9df492dc69d487e0b68d57cc1fd82b0f6d0f01a0",
+    "sha256": "f95325a88cf50942affeb9872a67977983921f0b3c452e152341b8f879945f29"
+  },
+  "source_digest": "f95325a88cf50942affeb9872a67977983921f0b3c452e152341b8f879945f29",
+  "sources": {
+    "README.md": {
+      "sha256": "f95325a88cf50942affeb9872a67977983921f0b3c452e152341b8f879945f29"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let weakAscent : List ℕ → Prop := fun word =>\n    (0 < word.length → word[0]! = 0) ∧\n      ∀ i : ℕ, 0 < i → i < word.length →\n        word[i]! ≤ 1 + ((Finset.range (i - 1)).filter\n          (fun j => word[j]! ≤ word[j + 1]!)).card\n  let avoids : List ℕ → Prop := fun word =>\n    ¬ ∃ i j k : ℕ, i < j ∧ j < k ∧ k < word.length ∧\n      word[i]! = word[k]! ∧ word[i]! < word[j]!\n  let nextSlots : List Bool → ℕ → List Bool := fun slots i =>\n    ((slots.take i).filter (fun used => !used)) ++\n      [true] ++ slots.drop (i + 1) ++\n      (if (slots.take (i + 1)).contains true then [false] else [])\n  let completions : ℕ → List Bool → ℕ :=\n    Nat.rec (motive := fun _ => List Bool → ℕ) (fun _ => 1)\n      (fun _ previous slots =>\n        (Finset.range slots.length).sum (fun i => previous (nextSlots slots i)))\n  ∀ n : ℕ,\n    ({word : List ℕ | word.length = n ∧ weakAscent word ∧ avoids word} : Set (List ℕ)).ncard =\n      (match n with\n       | 0 => 1\n       | d + 1 => completions d [true, false])\n",
+    "state": "preparing",
+    "target_digest": "1071130debbddda24c4cb6643065ec8b6671de1f5b8e8ba17ebc022a66c85a58"
+  },
+  "target_id": "proposition"
+}
